@@ -1,0 +1,223 @@
+{
+  "start": "opening",
+
+  "nodes": {
+
+    "opening": {
+      "type": "reflection",
+      "text": "This short reflection explores how you experienced your day — your sense of control, contribution, and concern for others.",
+      "next": "axis1_q1"
+    },
+
+    "axis1_q1": {
+      "type": "question",
+      "axis": "locus",
+      "text": "When something frustrating happened today, you mostly:",
+      "options": [
+        {"id": "blame", "text": "Blamed someone else"},
+        {"id": "circumstance", "text": "Blamed circumstances"},
+        {"id": "mixed", "text": "Partly me, partly others"},
+        {"id": "ownership", "text": "Looked for what I could do"}
+      ],
+      "next": {
+        "blame": "decision_low",
+        "circumstance": "decision_low",
+        "mixed": "decision_mid",
+        "ownership": "decision_high"
+      }
+    },
+
+    "decision_low": {
+      "type": "decision",
+      "signal": {"locus": -1},
+      "next": "axis1_reflection1"
+    },
+
+    "decision_mid": {
+      "type": "decision",
+      "signal": {"locus": 0},
+      "next": "axis1_reflection1"
+    },
+
+    "decision_high": {
+      "type": "decision",
+      "signal": {"locus": 1},
+      "next": "axis1_reflection1"
+    },
+
+    "axis1_reflection1": {
+      "type": "reflection",
+      "text": "Noticing where we place control often shifts how we respond next time.",
+      "next": "axis1_q2"
+    },
+
+    "axis1_q2": {
+      "type": "question",
+      "axis": "locus",
+      "text": "When plans changed today, you mostly:",
+      "options": [
+        {"id": "blocked", "text": "Felt blocked"},
+        {"id": "waited", "text": "Waited for direction"},
+        {"id": "adjusted", "text": "Adjusted your work"},
+        {"id": "replanned", "text": "Proactively replanned"}
+      ],
+      "next": {
+        "blocked": "decision_low",
+        "waited": "decision_mid",
+        "adjusted": "decision_mid",
+        "replanned": "decision_high"
+      }
+    },
+
+    "axis1_reflection2": {
+      "type": "reflection",
+      "text": "Recognizing control often opens another question — not just what happened, but how we chose to contribute.",
+      "next": "bridge_axis2"
+    },
+
+    "bridge_axis2": {
+      "type": "bridge",
+      "text": "Let's now look at your orientation — what you expected versus what you contributed.",
+      "next": "axis2_q1"
+    },
+
+    "axis2_q1": {
+      "type": "question",
+      "axis": "orientation",
+      "text": "During today's work, you focused more on:",
+      "options": [
+        {"id": "expect", "text": "What others should do"},
+        {"id": "role", "text": "Your assigned responsibilities"},
+        {"id": "help", "text": "Helping where possible"},
+        {"id": "impact", "text": "Creating value beyond your role"}
+      ],
+      "next": {
+        "expect": "orientation_low",
+        "role": "orientation_mid",
+        "help": "orientation_mid",
+        "impact": "orientation_high"
+      }
+    },
+
+    "orientation_low": {
+      "type": "decision",
+      "signal": {"orientation": -1},
+      "next": "axis2_reflection1"
+    },
+
+    "orientation_mid": {
+      "type": "decision",
+      "signal": {"orientation": 0},
+      "next": "axis2_reflection1"
+    },
+
+    "orientation_high": {
+      "type": "decision",
+      "signal": {"orientation": 1},
+      "next": "axis2_reflection1"
+    },
+
+    "axis2_reflection1": {
+      "type": "reflection",
+      "text": "Shifting from expectations to contribution often changes how meaningful the day feels.",
+      "next": "axis2_q2"
+    },
+
+    "axis2_q2": {
+      "type": "question",
+      "axis": "orientation",
+      "text": "When something needed improvement today, you mostly:",
+      "options": [
+        {"id": "noticed", "text": "Noticed but moved on"},
+        {"id": "mentioned", "text": "Mentioned to someone"},
+        {"id": "helped", "text": "Offered help"},
+        {"id": "initiated", "text": "Took initiative to improve"}
+      ],
+      "next": {
+        "noticed": "orientation_low",
+        "mentioned": "orientation_mid",
+        "helped": "orientation_mid",
+        "initiated": "orientation_high"
+      }
+    },
+
+    "axis2_reflection2": {
+      "type": "reflection",
+      "text": "Contribution expands influence — often beyond formal roles.",
+      "next": "bridge_axis3"
+    },
+
+    "bridge_axis3": {
+      "type": "bridge",
+      "text": "Finally, let's explore your radius of concern — who you considered in your decisions today.",
+      "next": "axis3_q1"
+    },
+
+    "axis3_q1": {
+      "type": "question",
+      "axis": "radius",
+      "text": "When making decisions today, you mostly considered:",
+      "options": [
+        {"id": "self", "text": "Your own workload"},
+        {"id": "task", "text": "Task completion"},
+        {"id": "team", "text": "Your team"},
+        {"id": "org", "text": "Organization impact"}
+      ],
+      "next": {
+        "self": "radius_low",
+        "task": "radius_mid",
+        "team": "radius_mid",
+        "org": "radius_high"
+      }
+    },
+
+    "radius_low": {
+      "type": "decision",
+      "signal": {"radius": -1},
+      "next": "axis3_reflection1"
+    },
+
+    "radius_mid": {
+      "type": "decision",
+      "signal": {"radius": 0},
+      "next": "axis3_reflection1"
+    },
+
+    "radius_high": {
+      "type": "decision",
+      "signal": {"radius": 1},
+      "next": "axis3_reflection1"
+    },
+
+    "axis3_reflection1": {
+      "type": "reflection",
+      "text": "Expanding concern often increases both influence and meaning.",
+      "next": "axis3_q2"
+    },
+
+    "axis3_q2": {
+      "type": "question",
+      "axis": "radius",
+      "text": "When someone needed help today, you:",
+      "options": [
+        {"id": "ignored", "text": "Focused on your own work"},
+        {"id": "ifasked", "text": "Helped if asked"},
+        {"id": "offered", "text": "Offered help"},
+        {"id": "proactive", "text": "Proactively supported others"}
+      ],
+      "next": {
+        "ignored": "radius_low",
+        "ifasked": "radius_mid",
+        "offered": "radius_mid",
+        "proactive": "radius_high"
+      }
+    },
+
+    "summary": {
+      "type": "reflection",
+      "text": "Your reflections suggest how you approached control, contribution, and concern today. Small shifts in these areas often shape both performance and satisfaction.",
+      "next": null
+    }
+
+  }
+}
